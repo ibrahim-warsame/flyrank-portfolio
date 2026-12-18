@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Ibrahim Warsame</title>
+  <meta name="description" content="Case studies: EVΛFIT Inbox, an AI-sorted customer inbox for my shop, and eight backend builds from CRUD to background jobs and PDF reports.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work · Ibrahim Warsame">
+  <meta property="og:description" content="EVΛFIT Inbox and eight backend builds, each with code and a README.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Ibrahim Warsame</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="work.html" aria-current="page">Work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Work</h1>
+        <p class="lead">Two cases. First the system I built for my own shop, then the eight smaller builds it was assembled from.</p>
+      </div>
+    </section>
+
+    <section id="evafit-inbox" aria-labelledby="inbox-title">
+      <div class="wrap">
+        <p class="eyebrow">Case study 1 · Capstone</p>
+        <h2 id="inbox-title">EVΛFIT Inbox: sort the messages before anyone reads them</h2>
+        <ul class="tags"><li>Python · FastAPI</li><li>SQLite</li><li>LLM (Groq)</li><li>Job queue + cron</li><li>Playwright PDF</li><li>26 tests</li></ul>
+
+        <div class="case">
+          <div>
+            <p class="beat">The problem</p>
+            <p>EVΛFIT sells sports supplements online in Kenya. Customers write on WhatsApp, Instagram, email and the website: mostly "where is my order?", but sometimes "is creatine safe with my kidney problem?" or "the tub arrived crushed". To find the few that matter, someone had to read all of them, and an urgent one could sit under twenty easy ones.</p>
+
+            <p class="beat">What I did, and what I decided</p>
+            <p>An API that takes a message, answers 202 in about 20 ms, and sorts it in the background with an LLM into a category, an urgency, and "needs a person or not". These are the decisions that matter:</p>
+            <ul>
+              <li><strong>It never replies to customers.</strong> It sorts; a person answers. Health questions always go to a person, whatever the model says.</li>
+              <li><strong>No message is ever lost.</strong> If the model is slow it retries after 2 s and 4 s. If it is still failing, or gives an invalid answer twice, the message lands in the inbox marked for a person.</li>
+              <li><strong>The same question costs once.</strong> "Where is my order #1042?" and "#1077" share one cached answer.</li>
+              <li><strong>One report a day, even after a restart.</strong> A unique index in the database guarantees it, not a flag in memory.</li>
+            </ul>
+          </div>
+          <figure>
+            <img src="img/inbox-report.webp" alt="Daily report header: 31 received, 13 need a person, 8 urgent, 1 answered, then the list of messages still waiting." width="911" height="669" loading="lazy">
+            <figcaption>The evening PDF, from the demo's invented messages.</figcaption>
+          </figure>
+        </div>
+
+        <p class="beat">What came of it</p>
+        <p>It runs from the README in two commands, with no API key needed for the demo, and 26 tests cover the scary cases: retries, crashes, expired tokens, the cron. In the demo, 5 of 30 messages came from the cache. My favourite bug came from the first PDF: "Can you deliver to Kisumu by Friday?" showed up as a health question, because "deliver" contains "liver". The keyword rules now match whole words, and that sentence is a test.</p>
+        <p>It has run on invented demo messages only. The next step is real traffic from the shop.</p>
+        <p><a href="https://github.com/ibrahim-warsame/flyrank-10x-inbox">Code and README on GitHub</a></p>
+
+        <div class="cta-band"><p>Building something like this? Let's talk.</p><a class="button primary" href="index.html#contact">Email me</a></div>
+      </div>
+    </section>
+
+    <section id="backend-series" aria-labelledby="series-title">
+      <div class="wrap">
+        <p class="eyebrow">Case study 2</p>
+        <h2 id="series-title">Eight backend builds, one skill each</h2>
+        <p class="beat">The problem</p>
+        <p>I could write code that works on my machine. I could not yet show a stranger an API that validates its input, keeps its data, protects its routes and fails politely.</p>
+        <p class="beat">What I did</p>
+        <p>One small repo per skill, each with tests or a recorded proof and a README a stranger can run. Then I reused them, as the Inbox shows.</p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Task API: CRUD → SQLite → Postgres in Docker</h3>
+            <p>One Express API whose storage grows: an in-memory array, then a SQLite file, then PostgreSQL started with <code>docker compose up</code>. The endpoints never change.</p>
+            <a href="https://github.com/ibrahim-warsame/flyrank-task-api">Code</a>
+          </article>
+          <article class="card">
+            <h3>Auth: log in and protect</h3>
+            <p>Express and Supabase Auth: sign up, log in and log out, with routes that answer only to a valid token. Tested against a fake auth server so the tests need no network.</p>
+            <a href="https://github.com/ibrahim-warsame/flyrank-auth-api">Code</a>
+          </article>
+          <article class="card">
+            <h3>The polite scraper</h3>
+            <p>Collects 60 books from a practice site. It checks robots.txt first, waits at least 0.5 s between requests, caches every page so reruns cost the site nothing, and checks each record against a schema.</p>
+            <a href="https://github.com/ibrahim-warsame/flyrank-polite-scraper">Code</a>
+          </article>
+          <article class="card">
+            <h3>An LLM behind an API</h3>
+            <p>Message triage that returns the same JSON shape every time. It has a real timeout, retries that know when to stop, a cost log, a kill switch and an 8-case eval set.</p>
+            <a href="https://github.com/ibrahim-warsame/flyrank-llm-triage">Code</a>
+          </article>
+          <article class="card">
+            <h3>First background job</h3>
+            <p>FastAPI and Inngest: a slow report answers 202 at once, the work happens in the background, failures retry, and a cron runs every minute.</p>
+            <a href="https://github.com/ibrahim-warsame/flyrank-background-job">Code</a>
+          </article>
+          <article class="card">
+            <h3>PDF report generator</h3>
+            <p>SQL to HTML to PDF with headless Chromium. One report a day, even with two requests at the same moment, and table rows never split across pages.</p>
+            <a href="https://github.com/ibrahim-warsame/flyrank-pdf-report">Code</a>
+          </article>
+          <article class="card">
+            <h3>AI decision flow</h3>
+            <p>Next.js, React Flow and Inngest: draw yes/no questions as a graph, press Run, and each node becomes a durable step that asks the model.</p>
+            <a href="https://github.com/ibrahim-warsame/flyrank-ai-decision-flow">Code</a>
+          </article>
+          <article class="card">
+            <h3>Retries you can see</h3>
+            <p>A failing job retried twice and then marked failed: the Inngest dashboard shows every attempt.</p>
+            <img src="img/job-retries.webp" alt="Inngest dashboard showing a run that failed after 2 retries." width="1400" height="887" loading="lazy">
+          </article>
+        </div>
+
+        <p class="beat">What came of it</p>
+        <p>When I built the Inbox, I copied the LLM client, the PDF approach and the retry ideas from these repos instead of starting from zero. That reuse is the reason the capstone was assembly, not a rewrite.</p>
+
+        <div class="cta-band"><p>Want the backend engineer who built these?</p><a class="button primary" href="index.html#contact">Email me</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ibrahim Warsame</span>
+      <span><a href="https://github.com/ibrahim-warsame">GitHub</a></span>
+      <!-- FlyRank graduate badge goes here once the capstone is approved -->
+    </div>
+  </footer>
+</body>
+</html>

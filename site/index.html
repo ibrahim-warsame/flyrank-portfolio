@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ibrahim Warsame · Backend engineer who puts AI to work</title>
+  <meta name="description" content="I build backend APIs that put AI to work inside a real business. Case study: EVΛFIT Inbox, an API that sorts a shop's customer messages so the urgent ones are answered first.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ibrahim Warsame · Backend engineer who puts AI to work">
+  <meta property="og:description" content="Backend APIs that put AI to work inside a real business. Read the EVΛFIT Inbox case.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Ibrahim Warsame</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Home</a>
+        <a href="work.html">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Backend AI engineer · founder of EVΛFIT</p>
+        <h1>I build backend APIs that put AI to work inside a real business.</h1>
+        <p class="lead">I run EVΛFIT, an online supplement shop in Kenya, and I build the systems behind it. My latest one sorts every customer message the moment it arrives, so the health question and the broken tub get answered first.</p>
+        <div class="actions">
+          <a class="button primary" href="#contact">Email me</a>
+          <a class="button secondary" href="work.html">See the work</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="featured">
+      <div class="wrap case">
+        <div>
+          <p class="eyebrow">Case study 1</p>
+          <h2 id="featured">EVΛFIT Inbox</h2>
+          <ul class="tags"><li>FastAPI</li><li>SQLite</li><li>LLM triage</li><li>Background jobs</li><li>PDF reports</li></ul>
+          <p class="beat">The problem</p>
+          <p>Messages arrive all day on WhatsApp, Instagram, email and the website. A few really matter, and finding them meant reading every one.</p>
+          <p class="beat">What I did</p>
+          <p>An API that answers in about 20 ms and sorts each message in the background: category, urgency, and whether a person must answer. Urgent messages go to the top of the inbox. A PDF of what is still open arrives every evening.</p>
+          <p class="beat">What came of it</p>
+          <p>26 tests pass, and a stranger can run it from the README in two commands. In the demo, 5 of 30 messages were answered from the cache with no model call.</p>
+          <p><a href="work.html#evafit-inbox">Read the full case</a> · <a href="https://github.com/ibrahim-warsame/flyrank-10x-inbox">Code on GitHub</a></p>
+        </div>
+        <figure>
+          <img src="img/inbox-report.webp" alt="The daily PDF report: 31 messages received, 13 need a person, 8 urgent, and a table of messages still waiting, urgent first." width="911" height="669" loading="lazy">
+          <figcaption>The evening report the system prints, made from invented demo messages.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="series">
+      <div class="wrap">
+        <p class="eyebrow">Case study 2</p>
+        <h2 id="series">Eight backend builds, one skill each</h2>
+        <p>Before the Inbox I built every piece on its own: CRUD, a database, Docker, login, a polite scraper, an LLM behind an API, background jobs and PDF reports. Each one is a small, tested repo with a README a stranger can follow.</p>
+        <p><a href="work.html#backend-series">See all eight</a></p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Hiring a junior backend engineer?</h2>
+        <p>Send me a message and we'll set up a call.</p>
+        <!-- Netlify Forms: Netlify detects this form at deploy time and stores every submission. -->
+        <form name="contact" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <label>Your name <input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Your email <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+          <label>What would you like to talk about? <textarea name="message" required maxlength="3000"></textarea></label>
+          <button class="button primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ibrahim Warsame</span>
+      <span><a href="https://github.com/ibrahim-warsame">GitHub</a></span>
+      <!-- FlyRank graduate badge goes here once the capstone is approved -->
+    </div>
+  </footer>
+</body>
+</html>
