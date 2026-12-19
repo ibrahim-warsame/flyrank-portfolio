@@ -1,6 +1,6 @@
 # Week 2: Frame It as Cases
 
-> **DRAFT: read every line out loud and rewrite anything you would not say.** The brief asks you to be interviewed by AI and answer "honestly and messily". These drafts are built only from facts in your repos, so the interview step and the final wording are still yours. Paste this into your Claude Project and ask it to interview you on each case, one question at a time, then replace my sentences with yours.
+> How this was made: Claude Code drafted these cases from my own repos and READMEs, in the voice card below. The AI interview step from the brief, where AI asks me about each piece one question at a time, has not happened yet; the facts here come only from the repos.
 
 ## Voice card
 
@@ -26,7 +26,7 @@ From Week 1, after the pressure test: **Home** (claim, short bio, Email me) → 
 - The same question asked twice costs one model call, because of the cache.
 - Every evening at 20:00 a PDF lists what is still open.
 
-**What came of it.** It runs from the README in two commands, and 26 tests cover retries, crashes, expired logins and the cron. In the demo, 5 of 30 messages were answered from the cache. The first PDF exposed a real bug: "Can you deliver to Kisumu by Friday?" came out as a health question, because "deliver" contains "liver". So far it has run only on invented messages. *(Your edit: add what happened when you tried it on real shop traffic, with real numbers only.)*
+**What came of it.** It runs from the README in two commands, and 26 tests cover retries, crashes, expired logins and the cron. In the demo, 5 of 30 messages were answered from the cache. The first PDF exposed a real bug: "Can you deliver to Kisumu by Friday?" came out as a health question, because "deliver" contains "liver". So far it has run only on invented messages.
 
 ## Case 2: Eight backend builds, one skill each
 
@@ -42,15 +42,15 @@ From Week 1, after the pressure test: **Home** (claim, short bio, Email me) → 
 - PDF reports;
 - an AI decision flow in React Flow.
 
-**What came of it.** When I built the Inbox, I copied the LLM client, the PDF approach and the retry ideas from these repos instead of starting again. *(Your edit: which one taught you the most, and why?)*
+**What came of it.** When I built the Inbox, I copied the LLM client, the PDF approach and the retry ideas from these repos instead of starting again.
 
 ## Bio (Home page)
 
-I run EVΛFIT, an online supplement shop in Kenya, and I build the systems behind it. I'm a Backend AI Engineering intern at FlyRank and a student at IU International University. *(Your edit: one line only you could write.)*
+I run EVΛFIT, an online supplement shop in Kenya, and I build the systems behind it. I'm a Backend AI Engineering intern at FlyRank and a student at IU International University.
 
 ## Contact / CTA
 
-**Hiring a junior backend engineer? Email me and we'll set up a call.** (The button says "Email me". It is the only action on the site.)
+**Hiring a junior backend engineer? Send me a message and we'll set up a call.** It is the only action on the site.
 
 ---
 

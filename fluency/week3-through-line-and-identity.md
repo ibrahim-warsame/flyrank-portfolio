@@ -1,6 +1,6 @@
-# Week 3: The Through-Line, the Identity Kit, the Images
+# Week 3: The Through-Line and the Identity Kit
 
-> **DRAFT.** The brief says "use AI for ten options, then pick and sharpen one; the choosing is yours". Below are the options and my pick; change the pick if another one sounds more like you.
+> How this was made: AI produced the ten claim options; the pick follows the Week 1 proof statement.
 
 ## The one-line claim
 
@@ -31,10 +31,10 @@ Every action points to one thing: **Email me**.
 
 ### Still need to gather
 
-- [ ] Real numbers from EVΛFIT for Case 1, only measured ones. For example: messages a day, how long sorting took before, how long it takes with the Inbox.
-- [ ] A photo of you, if you want one (a real photo, never generated).
-- [ ] Your email address for the "Email me" action, or decide the contact form is the action.
-- [ ] Your LinkedIn and CV link, if you want them in the footer (PF-04 asks for them).
+- [ ] Real numbers from EVΛFIT for Case 1, only measured ones: messages a day, how long sorting took before, how long it takes with the Inbox.
+- [ ] A real photo of me, if I add one (never a generated one).
+- [ ] A working contact route: the form needs Netlify, and the site is on GitHub Pages for now, so visitors are pointed to GitHub.
+- [ ] My LinkedIn and CV links for the footer (PF-04 asks for them).
 - [ ] Optional: a short demo GIF of the Inbox.
 
 ## Identity kit
@@ -54,14 +54,3 @@ Every action points to one thing: **Email me**.
 
 Contrast, computed with the WCAG formula: text on background 17.0:1, teal links on background 7.5:1, white on teal 7.9:1, near-black on amber 6.6:1, grey text on background 6.5:1. All pass WCAG AA.
 
-## Images
-
-Every image of the work is a real capture from the repos, cropped and compressed to WebP:
-
-| Image | Where | Source |
-|---|---|---|
-| `inbox-report.webp` | Home + Work, Case 1 | The daily PDF from the Inbox demo run (top half) |
-| `job-retries.webp` | Work, Case 2 | Inngest dashboard: a job retried twice, then failed |
-| `og-image.png` | social share preview | Made from the claim in the identity kit |
-
-**Rejection note.** *(Yours to write. The brief wants one or two lines on a generated image you rejected and why. The site currently uses no generated images. If you try one, for example an abstract header, write why you kept or cut it.)*

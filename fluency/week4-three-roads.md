@@ -1,6 +1,6 @@
 # Week 4: Three Roads (choose the stack)
 
-> **DRAFT.** The rationale must be in your own words, so the last section is yours to write. The options below are what AI produced from the four constraints. Run the pressure-test prompt yourself in your Claude Project and keep a screenshot.
+> How this was made: the three options and the pressure test were produced with AI from the four constraints below; the decision follows them.
 
 ## The four constraints given to AI
 
@@ -25,7 +25,7 @@
 - **Can I finish in time?** A: yes, it already exists. C: risky.
 - **Does it show the work the way it needs to be shown?** All three show screenshots and links equally well.
 
-## Decision (my draft, rewrite in your words)
+## Decision
 
 **Chosen: A, plain HTML and CSS on Netlify.** The site is two pages of text and screenshots. Every line is something I can explain, and the contact form needs no backend because Netlify Forms catches it.
 
@@ -37,3 +37,7 @@
 **Can I maintain this?** Yes: there is no build, no dependencies, nothing to upgrade.
 
 **Backend:** not yet.
+
+## Update, 19 December 2026: where it is hosted today
+
+The stack is unchanged: plain HTML and CSS, no build. The host is **GitHub Pages** for now, at https://ibrahim-warsame.github.io, because I have no Netlify account yet and GitHub Pages needed nothing new. The cost of that choice is the contact form: Netlify Forms only works on Netlify, so on GitHub Pages the form is hidden and the page points to GitHub instead. Moving to Netlify later is one drag-and-drop of the same folder.

@@ -14,14 +14,26 @@ Also the **AI Fluency capstone, "Impact Project"** on the portal. Its deliverabl
 4. Take one real capture (screenshot or report), crop it, and save it to `site/img/` as WebP under 150 KB.
 5. Copy the `<section id="evafit-inbox">` block in `work.html`, change the id, text and image, and keep the "Email me" band after it.
 6. Run `python tools/shoot.py`: no broken links or images, nothing scrolling sideways on a phone.
-7. Read it out loud, cut what you wouldn't say, and deploy (drag `site/` onto Netlify again, or push if it is connected to Git).
+7. Read it out loud, cut what you wouldn't say, and deploy: copy `site/` into the `ibrahim-warsame.github.io` repo and push; GitHub Pages republishes in about a minute.
 
 ## The next real piece
 
 **EVΛFIT Inbox on real shop messages.** Run it for one week on real customer messages, with personal data removed before anything is stored. Measure how long it takes you to find and answer the urgent ones before and after. Then update Case 1 with those real numbers.
 
-*(Change this if a different piece matters more to you, but name one.)*
+## The reminder
 
-## The reminder (yours to set)
+A recurring event in my Google Calendar, created on 19 December 2026:
 
-Set a calendar reminder or recurring note, for example "First Monday of every month, 18:00: add or update one case on my portfolio". Screenshot it for the evidence. Claude did not create it: it goes in your own calendar.
+| | |
+|---|---|
+| Title | Portfolio: add or update one case study |
+| When | First Monday of every month, 18:00 to 19:00 (Nairobi time), starting Monday 4 January 2027 |
+| Repeats | RRULE:FREQ=MONTHLY;BYDAY=1MO |
+| Alerts | Pop-up 1 hour before, email 1 day before |
+| Notes in the event | the next piece above, plus a link to these steps |
+
+Event link: https://calendar.google.com/calendar/event?eid=cW00YThoZmQ0ZTN1aGhxMm9nNWdtNmdmZ28gaWJyYWhpbWFsaS53ckBt (opens only for the calendar owner).
+
+## The build context is kept
+
+The site source, the voice card, identity kit, content map and every case live in this repository (`fluency/` and `site/`), so the next case starts from them instead of from a blank page.
