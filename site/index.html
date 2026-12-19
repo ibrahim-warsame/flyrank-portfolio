@@ -7,6 +7,7 @@
   <meta name="description" content="I build backend APIs that put AI to work inside a real business. Case study: EVΛFIT Inbox, an API that sorts a shop's customer messages so the urgent ones are answered first.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://ibrahim-warsame.github.io/">
   <meta property="og:url" content="https://ibrahim-warsame.github.io/">
   <meta property="og:title" content="Ibrahim Warsame · Backend engineer who puts AI to work">
   <meta property="og:description" content="Backend APIs that put AI to work inside a real business. Read the EVΛFIT Inbox case.">
@@ -14,7 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,7 +38,7 @@
         <h1>I build backend APIs that put AI to work inside a real business.</h1>
         <p class="lead">I run EVΛFIT, an online supplement shop in Kenya, and I build the systems behind it. My latest one sorts every customer message the moment it arrives, so the health question and the broken tub get answered first.</p>
         <div class="actions">
-          <a class="button primary" href="#contact">Email me</a>
+          <a class="button primary" href="#contact">Contact me</a>
           <a class="button secondary" href="work.html">See the work</a>
         </div>
       </div>
@@ -77,7 +79,7 @@
         <h2 id="contact-title">Hiring a junior backend engineer?</h2>
         <p>Send me a message and we'll set up a call.</p>
         <!-- Netlify Forms: Netlify detects this form at deploy time and stores every submission. -->
-        <form name="contact" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company">
+        <form name="contact" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company" hidden>
           <input type="hidden" name="form-name" value="contact">
           <p class="hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
           <label>Your name <input name="name" required maxlength="100" autocomplete="name"></label>
@@ -85,14 +87,35 @@
           <label>What would you like to talk about? <textarea name="message" required maxlength="3000"></textarea></label>
           <button class="button primary" type="submit">Send</button>
         </form>
-        <p id="form-offline" hidden>The form is not connected on this host yet. For now, message me on <a href="https://github.com/ibrahim-warsame">GitHub</a>.</p>
+        <p id="form-offline">The form is not connected on this host yet. For now, message me on <a href="https://github.com/ibrahim-warsame">GitHub</a>.</p>
         <script>
-          // Netlify Forms only work on Netlify. Elsewhere (GitHub Pages) a POST
-          // would end on an error page, so say so before the visitor types.
-          if (!location.hostname.endsWith('netlify.app')) {
-            document.querySelector('form[name="contact"]').hidden = true;
-            document.getElementById('form-offline').hidden = false;
+          // The form posts to Netlify Forms, which only exists on Netlify. It starts
+          // hidden so that, with JavaScript off or on another host (GitHub Pages),
+          // nobody fills it in and lands on an error page; on Netlify it is shown.
+          if (location.hostname.endsWith('netlify.app')) {
+            document.querySelector('form[name="contact"]').hidden = false;
+            document.getElementById('form-offline').hidden = true;
           }
+          var contact = document.querySelector('form[name="contact"]');
+          // "required" accepts a field of only spaces, so check for real text.
+          ['name', 'message'].forEach(function (n) {
+            contact.elements[n].addEventListener('input', function () { this.setCustomValidity(''); });
+          });
+          // A fast double click must not send the message twice.
+          contact.addEventListener('submit', function (e) {
+            var blank = ['name', 'message'].map(function (n) { return contact.elements[n]; })
+              .filter(function (f) { return f.value.trim() === ''; })[0];
+            if (blank) {
+              e.preventDefault();
+              blank.setCustomValidity('Please write something here.');
+              blank.reportValidity();
+              return;
+            }
+            var button = this.querySelector('button[type="submit"]');
+            if (button.disabled) { e.preventDefault(); return; }
+            button.disabled = true;
+            button.textContent = 'Sending…';
+          });
         </script>
       </div>
     </section>

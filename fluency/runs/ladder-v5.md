@@ -1,0 +1,6 @@
+# Ladder run 5 (+ verification), ChatGPT, 2026-12-19
+Chat: https://chatgpt.com/c/6b2678f0-8d8c-83e8-8e9c-89639e8a3849
+
+Prompt: run 4 + `Verification: also give test_app.py (pytest + FastAPI TestClient, using a temporary SQLite file, never the real one) with one test per rule: found order returns 200; unknown order returns 404; right order with wrong phone digits returns a 404 byte-identical to the unknown-order one; malformed input returns 400 or 422 (not 404); the response never contains any phone digits. Before the code, list the rules you are testing, one line each.`
+
+Output (excerpt): Starts with the five rules, one line each. `app.py` now uses a `create_app()` factory (so tests can point it at a temporary database). Missing/malformed `phone_last4` (`re.fullmatch(r"\d{4}", ...)`) → **400 `{"detail":"Invalid request"}`**; unknown order and wrong digits both → `404 {"detail":"Order not found"}`; the SELECT is parameterised and never selects `rider_name`; the reply returns only `order_number`, `status`, `updated_at`. Curls: found → 200, `#9999` → 404, missing digits → 400. `test_app.py` builds the table in `tmp_path` and seeds a row. It ends "Expected: 5 tests passing", which is the model's claim, not something I ran. The phone digits are still a query-string parameter.
